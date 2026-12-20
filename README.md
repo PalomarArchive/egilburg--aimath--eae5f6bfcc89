@@ -5,8 +5,9 @@ This branch holds standalone proof projects accompanying the
 identifies the exact written claims it checks and gives the build and audit
 commands. Cite the full proof commit for a reproducible reference.
 
-- [Real corank-one projection monoids](real_corank_one_projection_monoids/)
-  · [claim map](real_corank_one_projection_monoids/verification/CLAIM_MAP.md)
+- **Real corank-one projection monoids** [Report r6](https://github.com/egilburg/aimath/tree/real_corank_one_projection_monoids-r6/real_corank_one_projection_monoids)
+  · [Verified proof](https://github.com/egilburg/aimath/tree/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids)
+  · [Claim map](https://github.com/egilburg/aimath/blob/9653e484af5fdfe2a9a1664cb5acfdd392a33a11/real_corank_one_projection_monoids/verification/CLAIM_MAP.md)
 
 The [project instructions](AGENTS.md) and
 [metadata defaults](formalization-defaults.yaml) describe the shared format.
