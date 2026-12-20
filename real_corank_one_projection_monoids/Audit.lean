@@ -1,0 +1,186 @@
+module
+
+public import Solution
+
+@[expose] public section
+
+
+/-!
+# Full Verification Audit for `RealCorankOneMonoids`
+
+Runs `#check` and `#print axioms` on all main public declarations across
+`RealCorankOneMonoids.Defs`, `RealCorankOneMonoids.TransverseGraph`,
+`RealCorankOneMonoids.TreeAndClassification`, `RealCorankOneMonoids.Reducible`,
+`RealCorankOneMonoids.ParallelAlgorithm`, and `RealCorankOneMonoids.NC2Circuits`
+(including `theorem_1_part_3_nc2` and `theorem_1_complete`) for the full formalization
+of *Real corank-one projection monoids*.
+-/
+
+-- === 1. `RealCorankOneMonoids.Defs` ===
+#check RealCorankOneMonoids.IsProjection
+#check RealCorankOneMonoids.IsCorankOneProj
+#check RealCorankOneMonoids.IsAllowedGen
+#check RealCorankOneMonoids.rankOneProj
+#check RealCorankOneMonoids.evalWord
+#check RealCorankOneMonoids.GenMonoid
+#check RealCorankOneMonoids.linRank
+#check RealCorankOneMonoids.minRank
+#check RealCorankOneMonoids.IsIrreducibleAct
+#check RealCorankOneMonoids.dualSet
+#check RealCorankOneMonoids.IsSubmonoidEquivalent
+#check RealCorankOneMonoids.ModelA
+#check RealCorankOneMonoids.ModelB2
+#check RealCorankOneMonoids.rankOneProj_isProjection
+#check RealCorankOneMonoids.rankOneProj_isCorankOneProj
+#check RealCorankOneMonoids.exists_rankOneProj_of_corankOne
+#check RealCorankOneMonoids.evalWord_rank_lower_bound
+#check RealCorankOneMonoids.minRank_word_length_lower_bound
+#check RealCorankOneMonoids.semisimple_one_of_finite_powers
+#check RealCorankOneMonoids.eq_zero_or_pm_one_of_finite_powers
+#check RealCorankOneMonoids.linRank_dualEnd
+#check RealCorankOneMonoids.isIrreducibleAct_dualSet_iff
+#check RealCorankOneMonoids.minRank_dualSet
+#check RealCorankOneMonoids.finrank_sumZero
+#check RealCorankOneMonoids.ModelA_finite
+#check RealCorankOneMonoids.ModelB2_finite
+
+#print axioms RealCorankOneMonoids.rankOneProj_isProjection
+#print axioms RealCorankOneMonoids.rankOneProj_isCorankOneProj
+#print axioms RealCorankOneMonoids.exists_rankOneProj_of_corankOne
+#print axioms RealCorankOneMonoids.evalWord_rank_lower_bound
+#print axioms RealCorankOneMonoids.minRank_word_length_lower_bound
+#print axioms RealCorankOneMonoids.semisimple_one_of_finite_powers
+#print axioms RealCorankOneMonoids.eq_zero_or_pm_one_of_finite_powers
+#print axioms RealCorankOneMonoids.linRank_dualEnd
+#print axioms RealCorankOneMonoids.isIrreducibleAct_dualSet_iff
+#print axioms RealCorankOneMonoids.minRank_dualSet
+#print axioms RealCorankOneMonoids.finrank_sumZero
+#print axioms RealCorankOneMonoids.ModelA_finite
+#print axioms RealCorankOneMonoids.ModelB2_finite
+
+-- === 2. `RealCorankOneMonoids.TransverseGraph` (Fayers Completion + Lemma 2) ===
+#check RealCorankOneMonoids.irreducible_iff_span_sep_scc
+#check RealCorankOneMonoids.exists_transverseGraph
+#check RealCorankOneMonoids.transverse_connected
+#check RealCorankOneMonoids.transverseChain_ker_and_range
+#check RealCorankOneMonoids.fayers_completion
+#check RealCorankOneMonoids.exists_signed_representatives
+#check RealCorankOneMonoids.contact_square_det_ne_zero
+#check RealCorankOneMonoids.not_adjacent_high_degree
+#check RealCorankOneMonoids.lemma_2_one_side_degree_le_two
+
+#print axioms RealCorankOneMonoids.irreducible_iff_span_sep_scc
+#print axioms RealCorankOneMonoids.exists_transverseGraph
+#print axioms RealCorankOneMonoids.transverse_connected
+#print axioms RealCorankOneMonoids.transverseChain_ker_and_range
+#print axioms RealCorankOneMonoids.fayers_completion
+#print axioms RealCorankOneMonoids.exists_signed_representatives
+#print axioms RealCorankOneMonoids.contact_square_det_ne_zero
+#print axioms RealCorankOneMonoids.not_adjacent_high_degree
+#print axioms RealCorankOneMonoids.lemma_2_one_side_degree_le_two
+
+-- === 3. `RealCorankOneMonoids.TreeAndClassification` (Theorem 1 Part 2 + Sec 5 Finiteness) ===
+#check RealCorankOneMonoids.degree_one_supplied_and_rowDigraph_scc
+#check RealCorankOneMonoids.exists_tree_word_rank_sub_k
+#check RealCorankOneMonoids.mod2_lattice_rank_lower_bound
+#check RealCorankOneMonoids.irreducible_optimal_word_length
+#check RealCorankOneMonoids.theorem_1_part_2_irreducible_classification
+#check RealCorankOneMonoids.irreducible_finite_iff_sparse_signed_rescaling
+
+#print axioms RealCorankOneMonoids.degree_one_supplied_and_rowDigraph_scc
+#print axioms RealCorankOneMonoids.exists_tree_word_rank_sub_k
+#print axioms RealCorankOneMonoids.mod2_lattice_rank_lower_bound
+#print axioms RealCorankOneMonoids.irreducible_optimal_word_length
+#print axioms RealCorankOneMonoids.theorem_1_part_2_irreducible_classification
+#print axioms RealCorankOneMonoids.irreducible_finite_iff_sparse_signed_rescaling
+
+-- === 4. `RealCorankOneMonoids.Reducible` (Theorem 1 Part 1 + Concrete Examples) ===
+#check RealCorankOneMonoids.quotientEnd_evalWord
+#check RealCorankOneMonoids.exists_composition_series
+#check RealCorankOneMonoids.corankOne_active_unique_factor
+#check RealCorankOneMonoids.corankOne_fixes_invariant_of_active_above
+#check RealCorankOneMonoids.reducible_split_optimal_word
+#check RealCorankOneMonoids.prefix_idempotent_of_rank_drop
+#check RealCorankOneMonoids.theorem_1_part_1_optimal_length_and_idempotents
+#check RealCorankOneMonoids.example_cyclic_A2
+#check RealCorankOneMonoids.example_reducible_B2
+#check RealCorankOneMonoids.counterexample_3d_reducible_infinite
+
+#print axioms RealCorankOneMonoids.quotientEnd_evalWord
+#print axioms RealCorankOneMonoids.exists_composition_series
+#print axioms RealCorankOneMonoids.corankOne_active_unique_factor
+#print axioms RealCorankOneMonoids.corankOne_fixes_invariant_of_active_above
+#print axioms RealCorankOneMonoids.reducible_split_optimal_word
+#print axioms RealCorankOneMonoids.prefix_idempotent_of_rank_drop
+#print axioms RealCorankOneMonoids.theorem_1_part_1_optimal_length_and_idempotents
+#print axioms RealCorankOneMonoids.example_cyclic_A2
+#print axioms RealCorankOneMonoids.example_reducible_B2
+#print axioms RealCorankOneMonoids.counterexample_3d_reducible_infinite
+
+-- === 5. `RealCorankOneMonoids.ParallelAlgorithm` (Section 5 Rational Algorithms) ===
+#check RealCorankOneMonoids.IsValidRatInput
+#check RealCorankOneMonoids.ratMatToEnd
+#check RealCorankOneMonoids.ratGenSet
+#check RealCorankOneMonoids.contactArray
+#check RealCorankOneMonoids.contactArc
+#check RealCorankOneMonoids.optWord
+#check RealCorankOneMonoids.optRank
+#check RealCorankOneMonoids.testIrreducible
+#check RealCorankOneMonoids.testFiniteIfIrreducible
+#check RealCorankOneMonoids.optWord_correct_and_optimal
+#check RealCorankOneMonoids.testIrreducible_iff
+#check RealCorankOneMonoids.testFiniteIfIrreducible_iff
+
+#print axioms RealCorankOneMonoids.optWord_correct_and_optimal
+#print axioms RealCorankOneMonoids.testIrreducible_iff
+#print axioms RealCorankOneMonoids.testFiniteIfIrreducible_iff
+
+-- === 6. `RealCorankOneMonoids.NC2Circuits` (Theorem 1 Part 3 NC² + Complete Theorem 1) ===
+#check RealCorankOneMonoids.BoolCircuit
+#check RealCorankOneMonoids.LogspaceTM
+#check RealCorankOneMonoids.IsLogspaceUniformNC2
+#check RealCorankOneMonoids.IsBoundedRat
+#check RealCorankOneMonoids.encodeRatInput
+#check RealCorankOneMonoids.encLen
+#check RealCorankOneMonoids.optOutputBits
+#check RealCorankOneMonoids.decodeOptOutput
+#check RealCorankOneMonoids.berkowitz_samuelson_identity
+#check RealCorankOneMonoids.berkowitz_det_correct
+#check RealCorankOneMonoids.shortestPathTreeCircuit_correct_and_uniform
+#check RealCorankOneMonoids.clearDenomStageCircuit_correct_and_uniform
+#check RealCorankOneMonoids.schemaOptRankAndWordCircuit_correct_and_uniform
+#check RealCorankOneMonoids.schemaTestIrreducibleCircuit_correct_and_uniform
+#check RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit_correct_and_uniform
+#check RealCorankOneMonoids.nc2OptRankAndWordCircuit
+#check RealCorankOneMonoids.nc2TestIrreducibleCircuit
+#check RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit
+#check RealCorankOneMonoids.nc2OptRankAndWordCircuit_uniform_and_correct
+#check RealCorankOneMonoids.nc2TestIrreducibleCircuit_uniform_and_correct
+#check RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit_uniform_and_correct
+#check RealCorankOneMonoids.theorem_1_part_3_nc2
+#check RealCorankOneMonoids.theorem_1_complete
+
+#print axioms RealCorankOneMonoids.berkowitz_samuelson_identity
+#print axioms RealCorankOneMonoids.berkowitz_det_correct
+#print axioms RealCorankOneMonoids.shortestPathTreeCircuit_correct_and_uniform
+#print axioms RealCorankOneMonoids.clearDenomStageCircuit_correct_and_uniform
+#print axioms RealCorankOneMonoids.schemaOptRankAndWordCircuit_correct_and_uniform
+#print axioms RealCorankOneMonoids.schemaTestIrreducibleCircuit_correct_and_uniform
+#print axioms RealCorankOneMonoids.schemaTestFiniteIfIrreducibleCircuit_correct_and_uniform
+#print axioms RealCorankOneMonoids.nc2OptRankAndWordCircuit_uniform_and_correct
+#print axioms RealCorankOneMonoids.nc2TestIrreducibleCircuit_uniform_and_correct
+#print axioms RealCorankOneMonoids.nc2TestFiniteIfIrreducibleCircuit_uniform_and_correct
+#print axioms RealCorankOneMonoids.theorem_1_part_3_nc2
+#print axioms RealCorankOneMonoids.theorem_1_complete
+
+/-! ## Palomar endpoints -/
+
+#check CorankOnePalomar.optimal_word_and_idempotents
+#check CorankOnePalomar.irreducible_classification
+#check CorankOnePalomar.one_side_degree_le_two
+#check CorankOnePalomar.parallel_algorithms
+
+#print axioms CorankOnePalomar.optimal_word_and_idempotents
+#print axioms CorankOnePalomar.irreducible_classification
+#print axioms CorankOnePalomar.one_side_degree_le_two
+#print axioms CorankOnePalomar.parallel_algorithms

@@ -1,0 +1,6 @@
+The report and project-created proof files use CC BY 4.0. Cited works
+retain their own rights. Lean, its standard library, and TeX Live are
+installed separately under their own licenses. Mathlib and its public
+dependencies are fetched at the revisions in lake-manifest.json.
+Mathlib is licensed under Apache 2.0. See the pinned dependency sources
+for their licenses and notices.

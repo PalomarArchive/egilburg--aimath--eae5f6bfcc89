@@ -1,0 +1,24 @@
+repository: https://github.com/egilburg/aimath
+branch: lean
+
+metadata:
+  version: v0.4
+  project:
+    authors: [egilburg]
+    responsible_maintainers: [egilburg]
+    license: CC-BY-4.0
+
+source_types:
+  - paper
+  - book
+  - web discussion
+  - folklore
+  - original-proof
+  - other
+
+source_relationships:
+  - formalizes
+  - adapts
+  - independently-proves
+  - background
+  - other

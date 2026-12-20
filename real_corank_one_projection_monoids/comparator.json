@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CorankOnePalomar.optimal_word_and_idempotents",
+    "CorankOnePalomar.irreducible_classification",
+    "CorankOnePalomar.one_side_degree_le_two",
+    "CorankOnePalomar.parallel_algorithms"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
