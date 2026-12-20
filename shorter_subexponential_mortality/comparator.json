@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShorterSubexpMortalityPalomar.theorem_main_shorter",
+    "ShorterSubexpMortalityPalomar.corollary_nonnegative_shorter",
+    "ShorterSubexpMortalityPalomar.theorem_ordinary_minRank",
+    "ShorterSubexpMortalityPalomar.corollary_tame_ordinary",
+    "ShorterSubexpMortalityPalomar.corollary_tame_mortal",
+    "ShorterSubexpMortalityPalomar.theorem_rational_traces_bounded_deg",
+    "ShorterSubexpMortalityPalomar.theorem_irreducible_clock",
+    "ShorterSubexpMortalityPalomar.theorem_complex_mortal_trace_volume",
+    "ShorterSubexpMortalityPalomar.theorem_complex_irred_trace_volume"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

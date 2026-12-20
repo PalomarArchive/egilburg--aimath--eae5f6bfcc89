@@ -1,0 +1,167 @@
+version: "v0.4"
+
+project:
+  name: Shorter subexponential zero words for finite rational matrix monoids
+  description: >-
+    Every finite mortal monoid of d × d rational matrices contains a zero word in
+    the supplied generators of length exp(O(√d · log²(2d))). The same bound holds
+    for finite mortal entrywise nonnegative real matrix monoids and for tame
+    rational actions (possibly generating an infinite monoid) whose word products
+    have only zero or roots of unity as eigenvalues. On finite rational and tame
+    rational actions, the shortest word attaining ordinary minimum rank s has
+    log-length O(min(b + log(2d), √((s + 1) b) · log²(2d))) where b = d − s.
+    For finite mortal complex matrix monoids with rational traces on all words
+    and rational simple-component division degrees bounded by m_*, the shortest
+    zero length satisfies log(1 + ℓ₀) = O(√(d · m_*) · log²(2d)), and without
+    any trace-field assumption every finite mortal complex action satisfies
+    log(1 + ℓ₀) = O(d^{2/3} · log^{4/3}(2d)). A two-generator rational semilinear
+    clock family in dimension d = 2(p + q + r − 1) generates a finite mortal
+    monoid and the full matrix algebra M_d(ℚ) with exact shortest zero length
+    (r + 1)pq + 1.
+  authors: [egilburg]
+  responsible_maintainers: [egilburg]
+  license: CC-BY-4.0
+
+classification:
+  arxiv: [math.RA, math.CO, cs.FL]
+  msc2020: ["20M20", "15A30", "11H06", "68Q45"]
+
+sources:
+  - title: Shorter subexponential zero words for finite rational matrix monoids
+    type: other
+    relationship: formalizes
+    location: https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality
+    note: >-
+      Formalizes the revised report edition r1, derived from the review draft
+      of 19 December 2026. This includes its numbered results and Appendix A
+      equation (2), with the bounded-division-degree rational-trace theorem.
+  - title: The asymptotic size of finite irreducible semigroups of rational matrices
+    type: paper
+    authors: [Stefan Kiefer, Andrew Ryzhikov]
+    id: arXiv:2601.01236v3
+    location: https://arxiv.org/abs/2601.01236v3
+    relationship: background
+    note: STACS 2026 (LIPIcs 364, article 60); prior 3^{d^2} bound and rational quadratic mortality question.
+  - title: Strongly log-concave measures and lattices
+    type: paper
+    authors: [Ben Letwin, Victor Reis, Thomas Rothvoss]
+    id: arXiv:2610.29238v2
+    location: https://arxiv.org/abs/2610.29238v2
+    relationship: background
+    note: Supplies the γ = 1 strongly log-concave Gaussian lattice estimate formalized internally in LogConcaveLift.lean and PrekopaSubgaussianAndCount.lean.
+  - title: A reverse Minkowski theorem
+    type: paper
+    authors: [Oded Regev, Noah Stephens-Davidowitz]
+    id: doi:10.4007/annals.2024.199.1.1
+    location: https://doi.org/10.4007/annals.2024.199.1.1
+    relationship: background
+    note: Annals of Mathematics 199 (2024), 1–49; background for the γ = 2 reverse Minkowski lattice estimates.
+  - title: Five open problems in synchronizing automata, Round 77, rational mortality family
+    type: other
+    authors: [Xinping Su]
+    location: https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/commit/3f8142596ad8ded9898b6276e94d338dff2a5d45
+    relationship: background
+    note: Public Lean repository supplying the original two-letter cubic clock construction strengthened to full-algebra irreducibility in Theorem 11.
+
+related_formalizations:
+  - id: https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/commit/3f8142596ad8ded9898b6276e94d338dff2a5d45
+    relationship: adapts
+    note: >-
+      Adapts and strengthens the two-letter rational cubic clock construction
+      into a two-generator full-algebra-spanning family with exact shortest zero
+      length (r + 1)pq + 1 in Theorem 11.
+
+status:
+  scope: >-
+    Scope of revised report r1: Theorem 1 (rational
+    mortality), Corollary 2 (nonnegative real mortality), Theorem 3 (ordinary
+    minimum rank), Corollary 4 (tame rational ordinary and mortal actions),
+    Theorem 5 bounded-division-degree specialization (rational traces with
+    division degrees ≤ m_*), Theorem 11 (two-generator full-algebra cubic clock
+    lower bound), and Appendix A eq. (2) (complex mortality via squarefree trace
+    volume, both general and full-algebra spanning cases), together with internal
+    Lemmas 6–10 and 12 audited in Audit.lean. The separate d^{4/7} rational-trace
+    extension from the initial draft (which relied on the classical Benard–Schacher
+    theorem) is intentionally omitted so that 100% of formalized claims are
+    unconditional.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [Classical.choice, Quot.sound, propext]
+
+automation:
+  methods:
+    - method: agent
+      framework: Antigravity
+      tool_setup: >-
+        Lean 4 formalization, Lean v4.37.1 module-system port, exact statement
+        comparison, and build and axiom checks.
+  notes: >-
+    AI agents assisted with the original mathematical proof development, the
+    Lean 4 formalization, and the Lean v4.37.1 module-system port. The project
+    also bundles and adapts 7 lattice, John-ellipsoid, Gaussian Poisson,
+    log-concave lift, and nonnegative-reduction foundation modules from an
+    earlier unpublished project library. Independent human expert review has not
+    yet been recorded. The public formalization is maintained in
+    https://github.com/egilburg/aimath.
+
+fidelity:
+  divergences: >-
+    All 9 Comparator targets in Challenge.lean unfold word products, shortest
+    lengths, minimum rank, tame eigenvalues, rational traces, bounded division
+    degrees (using Mathlib's Algebra.adjoin ℚ (Set.range M)), and asymptotic
+    O(·) bounds (as explicit ∃ C > 0 universal over all dimensions d ≥ 1 and
+    alphabets A : Type u) directly from Mathlib primitives. In Theorem 3, the
+    s = d case (b = 0) is automatically subsumed because b = 0 makes the RHS
+    zero, forcing ℓ_d = 0. The Annals-only L³ variants mentioned in Theorems 1
+    and 3 and Corollary 2 are also proved unconditionally in FirstCutRankLoss.lean
+    (and audited in Audit.lean) as direct weakenings of the stronger L² bounds.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Machine-checked with Lean v4.37.1, Audit.lean (-DwarningAsError=true), and
+    source-mode lake comparator (with full independent-kernel lake comparator
+    --paranoid verified in CI), plus independent read-back review of all 9
+    Challenge/Solution statements against the reviewed mathematical text. The proof
+    and scope checks are described in verification/PORT.md. Independent human
+    expert review is unrecorded.
+
+alignment:
+  namespace: ShorterSubexpMortalityPalomar
+  statements:
+    - source: Theorem 1 (thm:main)
+      lean: ShorterSubexpMortalityPalomar.theorem_main_shorter
+      module: Solution
+      status: proved
+    - source: Corollary 2 (cor:nonnegative)
+      lean: ShorterSubexpMortalityPalomar.corollary_nonnegative_shorter
+      module: Solution
+      status: proved
+    - source: Theorem 3 (thm:ordinary)
+      lean: ShorterSubexpMortalityPalomar.theorem_ordinary_minRank
+      module: Solution
+      status: proved
+    - source: Corollary 4 (cor:tame, ordinary)
+      lean: ShorterSubexpMortalityPalomar.corollary_tame_ordinary
+      module: Solution
+      status: proved
+    - source: Corollary 4 (cor:tame, mortal)
+      lean: ShorterSubexpMortalityPalomar.corollary_tame_mortal
+      module: Solution
+      status: proved
+    - source: Theorem 5 (thm:traces, bounded division degree)
+      lean: ShorterSubexpMortalityPalomar.theorem_rational_traces_bounded_deg
+      module: Solution
+      status: proved
+    - source: Theorem 11 (thm:absolute)
+      lean: ShorterSubexpMortalityPalomar.theorem_irreducible_clock
+      module: Solution
+      status: proved
+    - source: Appendix A, eq. (2) (general complex mortality)
+      lean: ShorterSubexpMortalityPalomar.theorem_complex_mortal_trace_volume
+      module: Solution
+      status: proved
+    - source: Appendix A, eq. (2) (irreducible complex mortality)
+      lean: ShorterSubexpMortalityPalomar.theorem_complex_irred_trace_volume
+      module: Solution
+      status: proved

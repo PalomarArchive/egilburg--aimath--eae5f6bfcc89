@@ -11,3 +11,8 @@ commands. Cite the full proof commit for a reproducible reference.
 
 The [project instructions](AGENTS.md) and
 [metadata defaults](formalization-defaults.yaml) describe the shared format.
+
+## Shorter subexponential zero words for finite rational matrix monoids
+
+[Lean project and build instructions](shorter_subexponential_mortality/) ·
+[Report edition r1](https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality)
