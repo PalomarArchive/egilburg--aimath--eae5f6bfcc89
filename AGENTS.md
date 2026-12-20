@@ -5,15 +5,18 @@ report slug on this branch. Use this format from the start of each project.
 
 ## Project and checks
 
-- Commit the release toolchain, Lakefile and exact dependency manifest. Give
-  the reader a complete project-local proof closure, pins for public
-  dependencies, and reproducible build and verification commands.
+- Choose a released Lean toolchain supported by the current verification
+  and statement-rendering tools before developing the proof. Commit the
+  toolchain, Lakefile and exact dependency manifest. Give the reader the
+  complete project-local proof closure and reproducible verification commands.
 - Use regular UTF-8 Lean files with module headers and at most 10,000 physical
   lines per file. The header exception applies to `lakefile.lean`.
 - Put the documented mathematical statement surface in `Challenge.lean`,
-  with trusted public imports and at most 1,000 lines and 100 KiB. Its listed
-  theorem holes are deliberate. Prove the matching statements in
-  `Solution.lean`, including every clause advertised as formalized.
+  with at most 1,000 lines and 100 KiB. Use Lean core and canonical Mathlib for
+  the statement imports by default. Check the trust boundary before extending
+  that import closure. The listed theorem holes are deliberate. Prove the
+  matching statements in `Solution.lean`, including every clause advertised
+  as formalized.
 - Supply `comparator.json` with the exact declarations and permitted axioms.
   Check the manuscript correspondence and run a clean build, a transitive
   axiom audit and the independent-kernel comparison. Record these results in
