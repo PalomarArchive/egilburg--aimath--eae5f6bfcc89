@@ -16,3 +16,8 @@ The [project instructions](AGENTS.md) and
 
 [Lean project and build instructions](shorter_subexponential_mortality/) ·
 [Report edition r1](https://github.com/egilburg/aimath/tree/shorter_subexponential_mortality-r1/shorter_subexponential_mortality)
+
+## Exact mortality at half rank
+
+[Lean project and build instructions](exact_half_rank_mortality/) ·
+[Report edition r5](https://github.com/egilburg/aimath/tree/exact_half_rank_mortality-r5/exact_half_rank_mortality)

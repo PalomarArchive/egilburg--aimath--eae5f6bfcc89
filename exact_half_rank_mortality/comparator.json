@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExactHalfRankMortalityPalomar.theorem_1_real",
+    "ExactHalfRankMortalityPalomar.theorem_1_complex",
+    "ExactHalfRankMortalityPalomar.theorem_2_real_2r_add_1",
+    "ExactHalfRankMortalityPalomar.lemma_3_rank_r_corner_with_group",
+    "ExactHalfRankMortalityPalomar.lemma_4_matched_profiles",
+    "ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_real",
+    "ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_complex",
+    "ExactHalfRankMortalityPalomar.example_real_rank_one_dim2",
+    "ExactHalfRankMortalityPalomar.complex_excess_one_odd_rank",
+    "ExactHalfRankMortalityPalomar.real_excess_two_odd_rank",
+    "ExactHalfRankMortalityPalomar.complex_rank_one_needs_three_generators"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

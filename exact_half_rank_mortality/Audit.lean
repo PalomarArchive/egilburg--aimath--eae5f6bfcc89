@@ -1,0 +1,308 @@
+module
+
+public import Solution
+
+@[expose] public section
+
+/-!
+# Full Verification Audit for `ExactHalfRankMortality`
+
+Typechecks and inspects transitive axiom footprints for all public definitions,
+structures, lemmas, and theorems across:
+- `ExactHalfRankMortality.HurwitzRadon`
+- `ExactHalfRankMortality.Profiles`
+- `ExactHalfRankMortality.UpperBounds`
+- `ExactHalfRankMortality.Attainment`
+- `ExactHalfRankMortality.Sharpness`
+- `ExactHalfRankMortalityPalomar` (`Solution.lean` Comparator endpoints)
+-/
+
+open ExactHalfRankMortality
+
+section HurwitzRadonAudit
+
+#check @ExactHalfRankMortality.v2
+#check @ExactHalfRankMortality.hurwitzRadon
+#check @ExactHalfRankMortality.complexCliffordBound
+#check @ExactHalfRankMortality.AnticommSkewFamily
+#check @ExactHalfRankMortality.AnticommSkewFamily.subfamily
+#check @ExactHalfRankMortality.AnticommSkewFamily.conjUnitary
+#check @ExactHalfRankMortality.AnticommSkewFamily.directSum
+#check @ExactHalfRankMortality.pauliX
+#check @ExactHalfRankMortality.pauliY
+#check @ExactHalfRankMortality.pauliZ
+#check @ExactHalfRankMortality.complexCliffordPowTwo
+#check @ExactHalfRankMortality.realHRBase1
+#check @ExactHalfRankMortality.realHRBase2
+#check @ExactHalfRankMortality.realHRBase4
+#check @ExactHalfRankMortality.realHRBase8
+#check @ExactHalfRankMortality.realHRStep16
+
+#check @ExactHalfRankMortality.v2_zero
+#check @ExactHalfRankMortality.v2_one
+#check @ExactHalfRankMortality.v2_two
+#check @ExactHalfRankMortality.v2_two_mul
+#check @ExactHalfRankMortality.v2_pow_two_mul_odd
+#check @ExactHalfRankMortality.v2_eq_zero_of_odd
+#check @ExactHalfRankMortality.pow_two_v2_dvd
+#check @ExactHalfRankMortality.v2_div_two_pow
+#check @ExactHalfRankMortality.hurwitzRadon_pos
+#check @ExactHalfRankMortality.hurwitzRadon_odd
+#check @ExactHalfRankMortality.hurwitzRadon_mul_odd
+#check @ExactHalfRankMortality.hurwitzRadon_sixteen_mul
+#check @ExactHalfRankMortality.complexCliffordBound_mul_odd
+#check @ExactHalfRankMortality.complexCliffordBound_two_mul
+#check @ExactHalfRankMortality.hurwitzRadon_lt_of_v2_lt
+#check @ExactHalfRankMortality.complexCliffordBound_lt_of_v2_lt
+#check @ExactHalfRankMortality.hurwitzRadon_le_complexCliffordBound
+#check @ExactHalfRankMortality.exists_odd_decomp
+#check @ExactHalfRankMortality.AnticommSkewFamily.conjTranspose_mul_self
+#check @ExactHalfRankMortality.AnticommSkewFamily.mul_conjTranspose_self
+#check @ExactHalfRankMortality.complex_hermitian_involutions_div_dvd
+#check @ExactHalfRankMortality.complex_clifford_upper
+#check @ExactHalfRankMortality.complex_clifford_exists
+#check @ExactHalfRankMortality.not_sq_neg_one_of_odd
+#check @ExactHalfRankMortality.four_dvd_of_two_anticomm_sq_neg_one
+#check @ExactHalfRankMortality.symmetric_involution_halving
+#check @ExactHalfRankMortality.hurwitzRadon_step_eight
+#check @ExactHalfRankMortality.real_hurwitzRadon_upper
+#check @ExactHalfRankMortality.real_hurwitzRadon_exists
+#check @ExactHalfRankMortality.lemma_5_isometry_diff_bound_real
+#check @ExactHalfRankMortality.lemma_5_isometry_diff_bound_complex
+
+#print axioms ExactHalfRankMortality.v2
+#print axioms ExactHalfRankMortality.hurwitzRadon
+#print axioms ExactHalfRankMortality.complexCliffordBound
+#print axioms ExactHalfRankMortality.AnticommSkewFamily.subfamily
+#print axioms ExactHalfRankMortality.AnticommSkewFamily.conjUnitary
+#print axioms ExactHalfRankMortality.AnticommSkewFamily.directSum
+#print axioms ExactHalfRankMortality.pauliX
+#print axioms ExactHalfRankMortality.pauliY
+#print axioms ExactHalfRankMortality.pauliZ
+#print axioms ExactHalfRankMortality.complexCliffordPowTwo
+#print axioms ExactHalfRankMortality.realHRBase1
+#print axioms ExactHalfRankMortality.realHRBase2
+#print axioms ExactHalfRankMortality.realHRBase4
+#print axioms ExactHalfRankMortality.realHRBase8
+#print axioms ExactHalfRankMortality.realHRStep16
+
+#print axioms ExactHalfRankMortality.v2_zero
+#print axioms ExactHalfRankMortality.v2_one
+#print axioms ExactHalfRankMortality.v2_two
+#print axioms ExactHalfRankMortality.v2_two_mul
+#print axioms ExactHalfRankMortality.v2_pow_two_mul_odd
+#print axioms ExactHalfRankMortality.v2_eq_zero_of_odd
+#print axioms ExactHalfRankMortality.pow_two_v2_dvd
+#print axioms ExactHalfRankMortality.v2_div_two_pow
+#print axioms ExactHalfRankMortality.hurwitzRadon_pos
+#print axioms ExactHalfRankMortality.hurwitzRadon_odd
+#print axioms ExactHalfRankMortality.hurwitzRadon_mul_odd
+#print axioms ExactHalfRankMortality.hurwitzRadon_sixteen_mul
+#print axioms ExactHalfRankMortality.complexCliffordBound_mul_odd
+#print axioms ExactHalfRankMortality.complexCliffordBound_two_mul
+#print axioms ExactHalfRankMortality.hurwitzRadon_lt_of_v2_lt
+#print axioms ExactHalfRankMortality.complexCliffordBound_lt_of_v2_lt
+#print axioms ExactHalfRankMortality.hurwitzRadon_le_complexCliffordBound
+#print axioms ExactHalfRankMortality.exists_odd_decomp
+#print axioms ExactHalfRankMortality.AnticommSkewFamily.conjTranspose_mul_self
+#print axioms ExactHalfRankMortality.AnticommSkewFamily.mul_conjTranspose_self
+#print axioms ExactHalfRankMortality.complex_hermitian_involutions_div_dvd
+#print axioms ExactHalfRankMortality.complex_clifford_upper
+#print axioms ExactHalfRankMortality.complex_clifford_exists
+#print axioms ExactHalfRankMortality.not_sq_neg_one_of_odd
+#print axioms ExactHalfRankMortality.four_dvd_of_two_anticomm_sq_neg_one
+#print axioms ExactHalfRankMortality.symmetric_involution_halving
+#print axioms ExactHalfRankMortality.hurwitzRadon_step_eight
+#print axioms ExactHalfRankMortality.real_hurwitzRadon_upper
+#print axioms ExactHalfRankMortality.real_hurwitzRadon_exists
+#print axioms ExactHalfRankMortality.lemma_5_isometry_diff_bound_real
+#print axioms ExactHalfRankMortality.lemma_5_isometry_diff_bound_complex
+
+end HurwitzRadonAudit
+
+section ProfilesAudit
+
+#check @ExactHalfRankMortality.evalMatWord
+#check @ExactHalfRankMortality.MatGenMonoid
+#check @ExactHalfRankMortality.IsMortalMonoid
+#check @ExactHalfRankMortality.shortestZeroLen
+#check @ExactHalfRankMortality.leastPosRank
+#check @ExactHalfRankMortality.IsIrreducibleMatSet
+#check @ExactHalfRankMortality.RankRCorner
+#check @ExactHalfRankMortality.MatchedProfileTable
+
+#check @ExactHalfRankMortality.evalMatWord_nil
+#check @ExactHalfRankMortality.evalMatWord_cons
+#check @ExactHalfRankMortality.evalMatWord_singleton
+#check @ExactHalfRankMortality.evalMatWord_append
+#check @ExactHalfRankMortality.evalMatWord_concat
+#check @ExactHalfRankMortality.evalMatWord_mem_matGenMonoid
+#check @ExactHalfRankMortality.exists_word_of_mem_matGenMonoid
+#check @ExactHalfRankMortality.shortestZeroLen_le_of_word
+#check @ExactHalfRankMortality.exists_shortest_zero_word
+#check @ExactHalfRankMortality.shortestZeroLen_pos_of_ne_zero
+#check @ExactHalfRankMortality.leastPosRank_pos
+#check @ExactHalfRankMortality.leastPosRank_le_rank
+#check @ExactHalfRankMortality.rank_eq_zero_or_ge_leastPosRank
+#check @ExactHalfRankMortality.leastPosRank_le_dim
+#check @ExactHalfRankMortality.isIrreducibleMatSet_finite_conj
+#check @ExactHalfRankMortality.lemma_3_rank_r_corner
+#check @ExactHalfRankMortality.lemma_4_matched_profiles
+
+#print axioms ExactHalfRankMortality.evalMatWord
+#print axioms ExactHalfRankMortality.MatGenMonoid
+#print axioms ExactHalfRankMortality.IsMortalMonoid
+#print axioms ExactHalfRankMortality.shortestZeroLen
+#print axioms ExactHalfRankMortality.leastPosRank
+#print axioms ExactHalfRankMortality.IsIrreducibleMatSet
+
+#print axioms ExactHalfRankMortality.evalMatWord_nil
+#print axioms ExactHalfRankMortality.evalMatWord_cons
+#print axioms ExactHalfRankMortality.evalMatWord_singleton
+#print axioms ExactHalfRankMortality.evalMatWord_append
+#print axioms ExactHalfRankMortality.evalMatWord_concat
+#print axioms ExactHalfRankMortality.evalMatWord_mem_matGenMonoid
+#print axioms ExactHalfRankMortality.exists_word_of_mem_matGenMonoid
+#print axioms ExactHalfRankMortality.shortestZeroLen_le_of_word
+#print axioms ExactHalfRankMortality.exists_shortest_zero_word
+#print axioms ExactHalfRankMortality.shortestZeroLen_pos_of_ne_zero
+#print axioms ExactHalfRankMortality.leastPosRank_pos
+#print axioms ExactHalfRankMortality.leastPosRank_le_rank
+#print axioms ExactHalfRankMortality.rank_eq_zero_or_ge_leastPosRank
+#print axioms ExactHalfRankMortality.leastPosRank_le_dim
+#print axioms ExactHalfRankMortality.isIrreducibleMatSet_finite_conj
+#print axioms ExactHalfRankMortality.lemma_3_rank_r_corner
+#print axioms ExactHalfRankMortality.lemma_4_matched_profiles
+
+end ProfilesAudit
+
+section UpperBoundsAudit
+
+#check @ExactHalfRankMortality.AnchorForm
+#check @ExactHalfRankMortality.exists_unitary_conj_of_finite_subgroup
+#check @ExactHalfRankMortality.anchor_coordinates_of_matched_table
+#check @ExactHalfRankMortality.anchorForm_zero_delta_diff_iso
+#check @ExactHalfRankMortality.theorem_1_upper_bound_real
+#check @ExactHalfRankMortality.theorem_1_upper_bound_complex
+#check @ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1_even_r
+#check @ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1_odd_r
+#check @ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1
+
+#print axioms ExactHalfRankMortality.exists_unitary_conj_of_finite_subgroup
+#print axioms ExactHalfRankMortality.anchor_coordinates_of_matched_table
+#print axioms ExactHalfRankMortality.anchorForm_zero_delta_diff_iso
+#print axioms ExactHalfRankMortality.theorem_1_upper_bound_real
+#print axioms ExactHalfRankMortality.theorem_1_upper_bound_complex
+#print axioms ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1_even_r
+#print axioms ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1_odd_r
+#print axioms ExactHalfRankMortality.theorem_2_upper_bound_real_2r_add_1
+
+end UpperBoundsAudit
+
+section AttainmentAudit
+
+#check @ExactHalfRankMortality.TypeACliffordData
+#check @ExactHalfRankMortality.liftMapBlock
+#check @ExactHalfRankMortality.sumToDoubleFin
+#check @ExactHalfRankMortality.liftMap
+#check @ExactHalfRankMortality.frameResetH
+#check @ExactHalfRankMortality.negOneUnitary
+#check @ExactHalfRankMortality.pmSubgroup
+#check @ExactHalfRankMortality.wordWithH
+#check @ExactHalfRankMortality.BalancedFrameLiftGroup
+#check @ExactHalfRankMortality.balancedFrameLiftGroup
+
+#check @ExactHalfRankMortality.exists_typeA_isometry_group
+#check @ExactHalfRankMortality.wordWithH_split_ends
+#check @ExactHalfRankMortality.mem_inr_wordWithH
+#check @ExactHalfRankMortality.exists_wordWithH_of_mem_inr
+#check @ExactHalfRankMortality.exists_gap_mem_wordWithH_iff
+#check @ExactHalfRankMortality.exists_balanced_attainment
+#check @ExactHalfRankMortality.exists_irreducible_balanced_attainment
+#check @ExactHalfRankMortality.theorem_1_real
+#check @ExactHalfRankMortality.theorem_1_complex
+#check @ExactHalfRankMortality.theorem_2_real_2r_add_1
+
+#print axioms ExactHalfRankMortality.liftMapBlock
+#print axioms ExactHalfRankMortality.sumToDoubleFin
+#print axioms ExactHalfRankMortality.liftMap
+#print axioms ExactHalfRankMortality.frameResetH
+#print axioms ExactHalfRankMortality.negOneUnitary
+#print axioms ExactHalfRankMortality.pmSubgroup
+#print axioms ExactHalfRankMortality.wordWithH
+#print axioms ExactHalfRankMortality.balancedFrameLiftGroup
+
+#print axioms ExactHalfRankMortality.exists_typeA_isometry_group
+#print axioms ExactHalfRankMortality.wordWithH_split_ends
+#print axioms ExactHalfRankMortality.mem_inr_wordWithH
+#print axioms ExactHalfRankMortality.exists_wordWithH_of_mem_inr
+#print axioms ExactHalfRankMortality.exists_gap_mem_wordWithH_iff
+#print axioms ExactHalfRankMortality.exists_balanced_attainment
+#print axioms ExactHalfRankMortality.exists_irreducible_balanced_attainment
+#print axioms ExactHalfRankMortality.theorem_1_real
+#print axioms ExactHalfRankMortality.theorem_1_complex
+#print axioms ExactHalfRankMortality.theorem_2_real_2r_add_1
+
+end AttainmentAudit
+
+section SharpnessAudit
+
+#check @ExactHalfRankMortality.sec2U
+#check @ExactHalfRankMortality.sec2H
+#check @ExactHalfRankMortality.LineActionData
+#check @ExactHalfRankMortality.example_real_rank_one_dim2
+#check @ExactHalfRankMortality.direct_sum_synchronization
+#check @ExactHalfRankMortality.complex_excess_one_odd_rank
+#check @ExactHalfRankMortality.real_excess_two_odd_rank
+#check @ExactHalfRankMortality.complex_rank_one_needs_three_generators
+
+#print axioms ExactHalfRankMortality.sec2U
+#print axioms ExactHalfRankMortality.sec2H
+#print axioms ExactHalfRankMortality.example_real_rank_one_dim2
+#print axioms ExactHalfRankMortality.direct_sum_synchronization
+#print axioms ExactHalfRankMortality.complex_excess_one_odd_rank
+#print axioms ExactHalfRankMortality.real_excess_two_odd_rank
+#print axioms ExactHalfRankMortality.complex_rank_one_needs_three_generators
+
+end SharpnessAudit
+
+section CorrespondenceAudit
+
+#check ExactHalfRankMortality.evalMatWord_eq_reverse_prod
+#check ExactHalfRankMortality.lemma_3_rank_r_corner_with_group
+#check ExactHalfRankMortality.MatchedProfileTable.realized_contacts
+#check ExactHalfRankMortality.MatchedProfileTable.block_rank_le
+#print axioms ExactHalfRankMortality.evalMatWord_eq_reverse_prod
+#print axioms ExactHalfRankMortality.lemma_3_rank_r_corner_with_group
+#print axioms ExactHalfRankMortality.MatchedProfileTable.realized_contacts
+#print axioms ExactHalfRankMortality.MatchedProfileTable.block_rank_le
+
+end CorrespondenceAudit
+
+section ComparatorEndpointsAudit
+
+#check @ExactHalfRankMortalityPalomar.theorem_1_real
+#check @ExactHalfRankMortalityPalomar.theorem_1_complex
+#check @ExactHalfRankMortalityPalomar.theorem_2_real_2r_add_1
+#check @ExactHalfRankMortalityPalomar.lemma_3_rank_r_corner_with_group
+#check @ExactHalfRankMortalityPalomar.lemma_4_matched_profiles
+#check @ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_real
+#check @ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_complex
+#check @ExactHalfRankMortalityPalomar.example_real_rank_one_dim2
+#check @ExactHalfRankMortalityPalomar.complex_excess_one_odd_rank
+#check @ExactHalfRankMortalityPalomar.real_excess_two_odd_rank
+#check @ExactHalfRankMortalityPalomar.complex_rank_one_needs_three_generators
+
+#print axioms ExactHalfRankMortalityPalomar.theorem_1_real
+#print axioms ExactHalfRankMortalityPalomar.theorem_1_complex
+#print axioms ExactHalfRankMortalityPalomar.theorem_2_real_2r_add_1
+#print axioms ExactHalfRankMortalityPalomar.lemma_3_rank_r_corner_with_group
+#print axioms ExactHalfRankMortalityPalomar.lemma_4_matched_profiles
+#print axioms ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_real
+#print axioms ExactHalfRankMortalityPalomar.lemma_5_isometry_diff_bound_complex
+#print axioms ExactHalfRankMortalityPalomar.example_real_rank_one_dim2
+#print axioms ExactHalfRankMortalityPalomar.complex_excess_one_odd_rank
+#print axioms ExactHalfRankMortalityPalomar.real_excess_two_odd_rank
+#print axioms ExactHalfRankMortalityPalomar.complex_rank_one_needs_three_generators
+
+end ComparatorEndpointsAudit
